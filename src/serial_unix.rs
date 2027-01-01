@@ -78,10 +78,7 @@ pub(crate) fn configure_read_only(
 }
 
 fn last_errno(path: &Path) -> SourceError {
-    SourceError::from_io(
-        Some(path.to_path_buf()),
-        std::io::Error::last_os_error(),
-    )
+    SourceError::from_io(Some(path.to_path_buf()), std::io::Error::last_os_error())
 }
 
 fn baud_speed(baud: u32) -> Result<libc::speed_t, SourceError> {

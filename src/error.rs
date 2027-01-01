@@ -82,10 +82,7 @@ impl fmt::Display for SourceError {
                 write!(f, "serial read timed out {}", path.display())
             }
             SourceError::InvalidTimeout => {
-                write!(
-                    f,
-                    "serial read timeout must be from 0.1s through 25.5s"
-                )
+                write!(f, "serial read timeout must be from 0.1s through 25.5s")
             }
             SourceError::Io {
                 path: Some(path),
