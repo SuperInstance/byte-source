@@ -1,5 +1,7 @@
 # byte-source
 
+[Source](https://github.com/SuperInstance/byte-source) · [API docs](https://docs.rs/byte-source) · [crates.io](https://crates.io/crates/byte-source)
+
 `byte-source` reads a filesystem path or an already-open byte stream and yields successive byte chunks. Chunk size is chosen by the caller and must be at least 1. A missing path is an error and yields no chunks.
 
 This crate is the byte hop. It does not frame NMEA, check a checksum, parse fields, or emit facts. `nmea-lines` frames. `nmea-lift` lifts.
@@ -106,6 +108,11 @@ The public crate denies unsafe code. Unix serial open needs `termios`, which req
 4. Pass framed lines to `nmea-lift` if you need facts. Do not lift here.
 5. On serial `PermissionDenied`, record the named error. Do not panic.
 6. Read [docs/guide.md](docs/guide.md) for the read rules and [docs/agents.md](docs/agents.md) for the call contract.
+
+## Related crates
+
+- [`nmea-lines`](https://crates.io/crates/nmea-lines): frames these chunks into sentences
+- [`nmea-lift`](https://crates.io/crates/nmea-lift): checks a sentence and turns it into facts
 
 ## License
 
