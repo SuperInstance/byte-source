@@ -75,12 +75,7 @@ mod tests {
     fn missing_path_is_an_error_and_yields_no_chunks() {
         let path = PathBuf::from("/no/such/byte-source/missing.bin");
         let err = open_path(&path, 8).unwrap_err();
-        assert_eq!(
-            err,
-            SourceError::MissingPath {
-                path: path.clone()
-            }
-        );
+        assert_eq!(err, SourceError::MissingPath { path: path.clone() });
         assert_eq!(
             err.to_string(),
             "missing path /no/such/byte-source/missing.bin"
@@ -122,12 +117,7 @@ mod tests {
         fs::set_permissions(&path, perms).unwrap();
 
         let err = open_path(&path, 4).unwrap_err();
-        assert_eq!(
-            err,
-            SourceError::PermissionDenied {
-                path: path.clone()
-            }
-        );
+        assert_eq!(err, SourceError::PermissionDenied { path: path.clone() });
 
         let mut restore = fs::metadata(&path).unwrap().permissions();
         restore.set_mode(0o644);

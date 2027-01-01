@@ -49,3 +49,7 @@ Chunk size must be at least 1.
 ## Out of scope
 
 NMEA framing, checksum verification, field parsing, fact emission, query answering, firmware flash, device permission changes, and Bridge RPC. Those jobs belong to the caller or to `nmea-lines` and `nmea-lift`.
+
+## Does not prove
+
+A chunk does not prove that those bytes contain a complete `$` sentence, that a checksum matches, or that `nmea-lift` would emit `depth_mm`.

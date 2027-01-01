@@ -84,7 +84,10 @@ impl<R: Read> Iterator for ByteSource<R> {
 }
 
 /// Open a filesystem path and read fixed-size chunks until EOF.
-pub fn open_path(path: impl AsRef<Path>, chunk_size: usize) -> Result<ByteSource<File>, SourceError> {
+pub fn open_path(
+    path: impl AsRef<Path>,
+    chunk_size: usize,
+) -> Result<ByteSource<File>, SourceError> {
     if chunk_size == 0 {
         return Err(SourceError::InvalidChunkSize { size: 0 });
     }

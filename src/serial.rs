@@ -25,11 +25,7 @@ impl SerialSource {
     ///
     /// Reads block until at least one byte arrives, the device errors, or the
     /// caller drops the source.
-    pub fn open(
-        path: impl AsRef<Path>,
-        baud: u32,
-        chunk_size: usize,
-    ) -> Result<Self, SourceError> {
+    pub fn open(path: impl AsRef<Path>, baud: u32, chunk_size: usize) -> Result<Self, SourceError> {
         open_serial(path, baud, chunk_size)
     }
 
