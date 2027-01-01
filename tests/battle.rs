@@ -7,7 +7,7 @@ use nmea_lift::{lift_sentence, Arg, Lifted};
 use nmea_lines::NmeaLines;
 
 fn fixture_path() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../play/fixtures/split-dpt.nmea")
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/split-dpt.nmea")
 }
 
 #[test]
